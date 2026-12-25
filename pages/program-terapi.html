@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Program Terapi | Klinik Movana</title>
+
+    <!-- CSS Komponen -->
+    <link rel="stylesheet" href="../css/components.css">
+
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-role="terapis" data-page="program-terapi">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="../index.html">
+            Klinik Movana
+        </a>
+
+        <nav>
+            <a href="penilaian-awal.html" data-page="penilaian-awal">
+                Penilaian Awal
+            </a>
+
+            <a href="program-terapi.html" data-page="program-terapi">
+                Program Terapi
+            </a>
+
+            <a href="catatan-sesi.html" data-page="catatan-sesi">
+                Catatan Sesi
+            </a>
+        </nav>
+
+        <button class="btn btn-light logout" id="logoutBtn">
+            Keluar
+        </button>
+
+    </aside>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="page-header">
+
+            <div>
+                <h1>Program Terapi</h1>
+
+                <p class="muted">
+                    Kelola rencana, evaluasi, dan penyelesaian program terapi pasien.
+                </p>
+            </div>
+
+            <div class="user-role">
+                <span class="user-icon">●</span>
+                Terapis
+            </div>
+
+        </header>
+
+
+        <!-- DAFTAR MENU PROGRAM -->
+        <div class="program-list">
+
+            <!-- RENCANA TERAPI -->
+            <article class="program-card">
+
+                <div class="program-icon">
+                    ▤
+                </div>
+
+                <div>
+                    <h2>Rencana Terapi</h2>
+
+                    <p>
+                        Buat rencana program terapi baru berdasarkan hasil penilaian awal pasien.
+                    </p>
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    data-program="Rencana Terapi">
+                    Pilih &rsaquo;
+                </button>
+
+            </article>
+
+
+            <!-- EVALUASI PROGRAM -->
+            <article class="program-card">
+
+                <div class="program-icon">
+                    ☑
+                </div>
+
+                <div>
+                    <h2>Evaluasi dan Penyesuaian Program</h2>
+
+                    <p>
+                        Tinjau program terapi pasien dan sesuaikan target atau jumlah sesi.
+                    </p>
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    data-program="Evaluasi dan Penyesuaian Program">
+                    Pilih &rsaquo;
+                </button>
+
+            </article>
+
+
+            <!-- TUTUP PROGRAM -->
+            <article class="program-card">
+
+                <div class="program-icon">
+                    ⚑
+                </div>
+
+                <div>
+                    <h2>Tutup Program</h2>
+
+                    <p>
+                        Akhiri program terapi pasien dengan status selesai atau dihentikan.
+                    </p>
+                </div>
+
+                <button
+                    class="btn btn-primary"
+                    data-program="Tutup Program">
+                    Pilih &rsaquo;
+                </button>
+
+            </article>
+
+        </div>
+
+    </main>
+
+
+    <!-- MODAL -->
+    <div id="modalRoot"></div>
+
+    <!-- NOTIFIKASI -->
+    <div
+        id="toast"
+        class="toast"
+        role="status">
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/navigation.js"></script>
+
+</body>
+</html>

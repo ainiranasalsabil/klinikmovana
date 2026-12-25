@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Janji Terapi | Klinik Movana</title>
+
+    <!-- CSS Komponen -->
+    <link rel="stylesheet" href="../css/components.css">
+
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-role="resepsionis" data-page="janji-terapi">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="../index.html">
+            Klinik Movana
+        </a>
+
+        <nav>
+            <a href="janji-terapi.html" data-page="janji-terapi">
+                Jadwal Terapi
+            </a>
+
+            <a href="antrean.html" data-page="antrean">
+                Antrean
+            </a>
+
+            <a href="data-pasien.html" data-page="data-pasien">
+                Data Pasien
+            </a>
+        </nav>
+
+        <button class="btn btn-light logout" id="logoutBtn">
+            Keluar
+        </button>
+
+    </aside>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="page-header">
+
+            <div>
+                <h1>Janji Terapi</h1>
+                <p class="muted">
+                    Kelola jadwal dan janji terapi pasien Klinik Movana.
+                </p>
+            </div>
+
+            <div class="user-role">
+                <span class="user-icon">●</span>
+                Resepsionis
+            </div>
+
+        </header>
+
+
+        <!-- FILTER DAN PENCARIAN -->
+        <div class="toolbar two-col">
+
+            <!-- FILTER TANGGAL -->
+            <div class="filter-group">
+
+                <label>
+                    Tanggal Janji
+                </label>
+
+                <div class="inline-controls">
+
+                    <button
+                        class="btn btn-soft active"
+                        data-date-filter="all">
+                        Semua tanggal
+                    </button>
+
+                    <button
+                        class="btn"
+                        data-date-filter="today">
+                        Hari ini
+                    </button>
+
+                    <input
+                        class="control date-filter"
+                        type="date"
+                        aria-label="Pilih tanggal"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PENCARIAN PASIEN -->
+            <div>
+
+                <label for="searchPatient">
+                    Cari Pasien
+                </label>
+
+                <div class="search-row">
+
+                    <input
+                        type="search"
+                        id="searchPatient"
+                        class="control"
+                        placeholder="Ketik nama atau nomor telepon"
+                    >
+
+                    <button
+                        class="btn"
+                        id="searchBtn">
+                        Cari
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABEL JANJI TERAPI -->
+        <div class="table-card">
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama</th>
+                            <th>Telepon</th>
+                            <th>Tanggal dan Jam</th>
+                            <th>Terapis</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="appointmentRows">
+                        <!-- Data janji terapi ditampilkan melalui app.js -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- FOOTER DAN PAGINATION -->
+            <div class="table-footer">
+
+                <span id="tableInfo"></span>
+
+                <div
+                    class="pagination"
+                    id="pagination">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOMBOL BUAT JANJI -->
+        <button
+            class="floating-add btn btn-primary"
+            id="createAppointment">
+            + Buat Janji
+        </button>
+
+    </main>
+
+
+    <!-- MODAL -->
+    <div id="modalRoot"></div>
+
+    <!-- NOTIFIKASI -->
+    <div
+        id="toast"
+        class="toast"
+        role="status">
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/navigation.js"></script>
+
+</body>
+</html>

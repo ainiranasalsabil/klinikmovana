@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Data Pasien | Klinik Movana</title>
+
+    <!-- CSS Komponen -->
+    <link rel="stylesheet" href="../css/components.css">
+
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-role="resepsionis" data-page="data-pasien">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="../index.html">
+            Klinik Movana
+        </a>
+
+        <nav>
+            <a href="janji-terapi.html" data-page="janji-terapi">
+                Jadwal Terapi
+            </a>
+
+            <a href="antrean.html" data-page="antrean">
+                Antrean
+            </a>
+
+            <a href="data-pasien.html" data-page="data-pasien">
+                Data Pasien
+            </a>
+        </nav>
+
+        <button class="btn btn-light logout" id="logoutBtn">
+            Keluar
+        </button>
+
+    </aside>
+
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="page-header">
+
+            <div>
+                <h1>Data Pasien</h1>
+
+                <p class="muted">
+                    Kelola informasi pasien Klinik Movana.
+                </p>
+            </div>
+
+            <div class="user-role">
+                <span class="user-icon">●</span>
+                Resepsionis
+            </div>
+
+        </header>
+
+
+        <!-- PENCARIAN DAN TAMBAH PASIEN -->
+        <div class="toolbar">
+
+            <div>
+                <label for="patientSearch">
+                    Cari Pasien
+                </label>
+
+                <input
+                    type="search"
+                    id="patientSearch"
+                    class="control search-wide"
+                    placeholder="Cari nama atau nomor telepon pasien..."
+                >
+            </div>
+
+            <button
+                class="btn btn-primary"
+                id="addPatient">
+                + Tambah Pasien
+            </button>
+
+        </div>
+
+
+        <!-- TABEL DATA PASIEN -->
+        <div class="table-card">
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Pasien</th>
+                            <th>Jenis Kelamin</th>
+                            <th>Telepon</th>
+                            <th>Alamat</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="patientRows">
+                        <!-- Data pasien ditampilkan melalui app.js -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- FOOTER DAN PAGINATION -->
+            <div class="table-footer">
+
+                <span id="patientInfo"></span>
+
+                <div
+                    class="pagination"
+                    id="patientPagination">
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- MODAL -->
+    <div id="modalRoot"></div>
+
+    <!-- NOTIFIKASI -->
+    <div
+        id="toast"
+        class="toast"
+        role="status">
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/navigation.js"></script>
+
+</body>
+</html>

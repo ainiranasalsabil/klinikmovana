@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Antrean | Klinik Movana</title>
+
+  <!-- CSS Komponen -->
+  <link rel="stylesheet" href="../css/components.css">
+
+  <!-- CSS Utama -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-role="resepsionis" data-page="antrean">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a class="brand" href="../index.html">
+      Klinik Movana
+    </a>
+
+    <nav>
+      <a href="janji-terapi.html" data-page="janji-terapi">
+        Jadwal Terapi
+      </a>
+
+      <a href="antrean.html" data-page="antrean">
+        Antrean
+      </a>
+
+      <a href="data-pasien.html" data-page="data-pasien">
+        Data Pasien
+      </a>
+    </nav>
+
+    <button class="btn btn-light logout" id="logoutBtn">
+      Keluar
+    </button>
+  </aside>
+
+
+  <!-- KONTEN UTAMA -->
+  <main class="main-content">
+
+    <!-- HEADER -->
+    <header class="page-header">
+      <div>
+        <h1>Antrean</h1>
+        <p class="muted">
+          Kelola kedatangan dan antrean pasien sesuai jadwal terapi.
+        </p>
+      </div>
+
+      <div class="user-role">
+        <span class="user-icon">●</span>
+        Resepsionis
+      </div>
+    </header>
+
+
+    <!-- TABEL ANTREAN -->
+    <div class="table-card">
+
+      <!-- PENCARIAN DAN TANGGAL -->
+      <div class="table-toolbar">
+
+        <label>
+          Tanggal Pelayanan
+
+          <input
+            class="control compact"
+            type="date"
+            id="serviceDate"
+            value="2026-11-20"
+          >
+        </label>
+
+        <input
+          class="control search-small"
+          type="search"
+          id="queueSearch"
+          placeholder="Cari nama pasien..."
+        >
+
+      </div>
+
+
+      <!-- FILTER STATUS -->
+      <div class="tabs" id="queueFilters">
+
+        <button class="tab active" data-filter="Semua">
+          Semua
+        </button>
+
+        <button class="tab" data-filter="Menunggu">
+          Menunggu
+        </button>
+
+        <button class="tab" data-filter="Sedang Berlangsung">
+          Sedang Berlangsung
+        </button>
+
+        <button class="tab" data-filter="Selesai">
+          Selesai
+        </button>
+
+        <button class="tab" data-filter="No-show">
+          No-show
+        </button>
+
+      </div>
+
+
+      <!-- DAFTAR ANTREAN -->
+      <div class="table-wrap">
+        <table>
+
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Nama Lengkap</th>
+              <th>Jam</th>
+              <th>Terapis</th>
+              <th>Ruangan</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody id="queueRows">
+            <!-- Data antrean diisi melalui app.js -->
+          </tbody>
+
+        </table>
+      </div>
+
+
+      <!-- FOOTER DAN PAGINATION -->
+      <div class="table-footer">
+
+        <span id="queueInfo"></span>
+
+        <div
+          class="pagination"
+          id="queuePagination">
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- MODAL -->
+  <div id="modalRoot"></div>
+
+  <!-- NOTIFIKASI -->
+  <div
+    id="toast"
+    class="toast"
+    role="status">
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/navigation.js"></script>
+
+</body>
+</html>
