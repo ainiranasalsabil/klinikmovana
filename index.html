@@ -1,97 +1,20 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Login | Klinik Movana</title>
-
-    <!-- CSS Komponen -->
-    <link rel="stylesheet" href="css/components.css">
-
-    <!-- CSS Utama -->
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk - Klinik Movana</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;700&family=Red+Hat+Text:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
-
-<body class="login-page">
-
-    <main class="login-card">
-
-        <!-- BRAND -->
-        <div class="brand-mark">
-            KM
-        </div>
-
-        <h1>Klinik Movana</h1>
-
-        <p class="muted">
-            Sistem Informasi Manajemen Terapi
-        </p>
-
-
-        <!-- FORM LOGIN -->
-        <form id="loginForm" class="form-stack">
-
-            <label>
-                Nama Pengguna
-
-                <input
-                    type="text"
-                    name="username"
-                    placeholder="Masukkan nama pengguna"
-                    autocomplete="username"
-                    required>
-            </label>
-
-
-            <label>
-                Password
-
-                <input
-                    type="password"
-                    name="password"
-                    placeholder="Masukkan password"
-                    autocomplete="current-password"
-                    required>
-            </label>
-
-
-            <label>
-                Masuk Sebagai
-
-                <select name="role" required>
-                    <option value="resepsionis">
-                        Resepsionis
-                    </option>
-
-                    <option value="terapis">
-                        Terapis
-                    </option>
-                </select>
-            </label>
-
-
-            <button
-                class="btn btn-primary btn-full"
-                type="submit">
-                Masuk
-            </button>
-
-        </form>
-
-
-        <!-- INFORMASI DEMO -->
-        <p class="hint">
-            Demo: isi nama pengguna dan password apa saja.
-        </p>
-
-    </main>
-
-
-    <!-- JAVASCRIPT -->
-    <script src="js/data.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/navigation.js"></script>
-
+<body data-page="login">
+<nav id="nav"></nav>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/views-login.js"></script>
+<script src="js/actions.js"></script>
 </body>
 </html>
