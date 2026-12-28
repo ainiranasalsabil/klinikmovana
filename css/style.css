@@ -121,8 +121,12 @@ body.patient-mode main{padding:0;width:100%;max-width:480px;margin:0 auto;min-he
 .pt-prog-foot{display:flex;justify-content:space-between;font-size:11px;color:#5D6B68;margin-top:2px}
 .pt-pain-wrap{display:flex;align-items:center;gap:12px;margin:6px 0}
 .pt-pain-track{flex:1;min-width:0}
-.pt-pain-track input[type=range]{width:100%;height:6px;accent-color:#141D1B;margin:0;cursor:pointer}
-.pt-ticks{display:flex;justify-content:space-between;font-size:10px;color:#5D6B68;margin-top:6px;padding:0 2px}
+.pt-pain-track input[type=range]{width:100%;height:6px;accent-color:#141D1B;margin:0;padding:0;border:0;background:transparent;cursor:pointer;display:block}
+.pt-ticks{display:flex;justify-content:space-between;align-items:flex-start;margin-top:8px;padding:0 8px}
+.pt-tick{background:transparent;border:0;padding:2px 0;margin:0;width:18px;margin-left:-9px;margin-right:-9px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;line-height:12px;font-weight:500;color:#5D6B68;cursor:pointer}
+.pt-tick-bar{display:block;width:2px;height:8px;border-radius:1px;background:#9BA8A5;transition:background .12s,height .12s}
+.pt-tick.on{color:var(--pt-teal);font-weight:700}
+.pt-tick.on .pt-tick-bar{background:var(--pt-teal);height:10px}
 .pt-pain-box{width:64px;height:60px;border-radius:10px;border:1px solid var(--pt-border);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;background:#fff;color:#5D6B68}
 .pt-pain-box.on{background:var(--pt-teal);border-color:var(--pt-teal);color:#fff}
 .pt-pain-box b{font-size:20px;line-height:24px;font-weight:700}

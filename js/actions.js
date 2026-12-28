@@ -29,6 +29,12 @@ const ACT={
   });
   const inp=document.querySelector('#fPtResched input[name="jam"]');
   if(inp)inp.value=t;
+ },
+ ptPainTick:v=>{
+  const n=+v;selPain=n;formErr='';
+  const sl=$('#ptPain');if(sl)sl.value=n;
+  const box=$('#ptPainBox');if(box){box.classList.add('on');box.innerHTML=`<b>${n}</b>`;}
+  document.querySelectorAll('.pt-tick').forEach(el=>el.classList.toggle('on',+el.dataset.id===n));
  }
 };
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -38,7 +44,8 @@ document.addEventListener('input',e=>{
  if(e.target.id=='ptPain'){
   selPain=+e.target.value;formErr='';
   const box=$('#ptPainBox');
-  if(box){box.classList.add('on');box.innerHTML=`<b>${selPain}</b><span>${painLevel(selPain)}</span>`;}
+  if(box){box.classList.add('on');box.innerHTML=`<b>${selPain}</b>`;}
+  document.querySelectorAll('.pt-tick').forEach(el=>el.classList.toggle('on',+el.dataset.id===selPain));
  }
  const f=e.target.form;
  if(f?.id=='fJanji'&&['tgl','th','r'].includes(e.target.name)){

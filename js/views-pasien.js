@@ -60,7 +60,6 @@ function ptFindAppt(aid){
  if(aid!=null){const found=J(aid);if(found&&found.pid==p.id)return found;}
  return ptUpcoming()[0]||db.j.filter(j=>j.pid==p.id).sort((a,b)=>(b.tgl+b.jam).localeCompare(a.tgl+a.jam))[0]||null;
 }
-function painLevel(v){return v<=3?'Ringan':v<=6?'Sedang':'Berat'}
 
 Object.assign(V,{
  // 1. Janji Temu (empty & populated)
@@ -318,12 +317,12 @@ Object.assign(V,{
      <div style="font-size:13px;font-weight:700;color:#141D1B">Kondisi nyeri saat ini (0–10)</div>
      <div class="pt-pain-wrap">
       <div class="pt-pain-track">
-       <input type="range" id="ptPain" name="nyeri" min="0" max="10" value="${hasVal?selPain:0}">
-       <div class="pt-ticks">${Array.from({length:11},(_,i)=>`<span>${i}</span>`).join('')}</div>
+       <input type="range" id="ptPain" name="nyeri" min="0" max="10" step="1" value="${hasVal?selPain:0}">
+       <div class="pt-ticks">${Array.from({length:11},(_,i)=>`<button type="button" class="pt-tick ${hasVal&&selPain===i?'on':''}" data-act="ptPainTick" data-id="${i}" aria-label="Pilih skala nyeri ${i}"><i class="pt-tick-bar"></i><span>${i}</span></button>`).join('')}</div>
       </div>
       <div class="pt-pain-box ${hasVal?'on':''}" id="ptPainBox">
        <b>${hasVal?selPain:'—'}</b>
-       <span>${hasVal?painLevel(selPain):'Belum dipilih'}</span>
+       ${hasVal?'':'<span>Belum dipilih</span>'}
       </div>
      </div>
      <span class="pt-helper">Geser untuk memilih. 0 = tidak nyeri, 10 = sangat nyeri.</span>
