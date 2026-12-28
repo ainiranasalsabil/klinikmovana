@@ -365,7 +365,7 @@ Object.assign(V,{
   const sesiLong=last?fmtDateMed(last.tgl):'-';
   return ptHead('Progress dan Latihan Rumah',{bell:true,logout:true,sub:true})+`<div class="pt-body">
    <div class="pt-subbar">
-    <span class="pt-meta">${esc(judul)}</span>
+    <span class="pt-meta" style="font-weight:700;color:#0B3B35">${esc(judul)}</span>
     ${ptStatusBadge(status)}
    </div>
    <div class="pt-subbar">
